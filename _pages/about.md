@@ -47,6 +47,13 @@ My works 📝
 ------
 **[Accepted papers]** <br>
 
+
+- **Xiping Li**, Jianghong Ma, <br>
+"ADROIT: Adaptive Decision for Reasoning-Optimized Interleaved Thought in Multimodal Reasoning",<br>
+**ACM Multimedia (MM)**. 2026. **(CCF-A)**
+
+
+
 - **Xiping Li**, Jianghong Ma, <br>
 "AIM-CoT: Active Information-driven Multimodal Chain-of-Thought for Vision-Language Reasoning",<br>
 **ACL 2026 (Main Conference)**. 2026. **(CCF-A)**
@@ -67,6 +74,9 @@ My works 📝
 
 <br>
 
+
+
+<!--
 **[Papers under review]** <br>
 
 
@@ -80,6 +90,7 @@ under review. 2026.
   "SAVE-CoT: Stepwise Actionable Verification for Evidence-grounded Chain-of-Thought",<br>
 under review. 2026.
 
+-->
 
 
 
