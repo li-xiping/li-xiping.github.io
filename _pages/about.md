@@ -47,6 +47,11 @@ My works 📝
 
 
 - **Xiping Li**, Jianghong Ma, <br>
+"SAVE-CoT: Stepwise Actionable Verification for Evidence-grounded Chain-of-Thought",<br>
+**The Forty-First AAAI Conference on Artificial Intelligence (AAAI)**. 2027. **(CCF-A)**
+
+
+- **Xiping Li**, Jianghong Ma, <br>
 "ADROIT: Adaptive Decision for Reasoning-Optimized Interleaved Thought in Multimodal Reasoning",<br>
 **ACM Multimedia (MM)**. 2026. **(CCF-A)**
 
@@ -57,13 +62,13 @@ My works 📝
 **ACL 2026 (Main Conference)**. 2026. **(CCF-A)**
 
 
-- **Xiping Li**, Xiangyu Dong, Xingyi Zhang, Kun Xie, Yuanhao Feng, Bo Wang, Guilin Li, Wuxiong Zeng, Xiujun Shu, Sibo Wang,<br>
-"Chi-Square Wavelet Graph Neural Networks for Heterogeneous Graph Anomaly Detection",<br>
-**31st SIGKDD Conference on Knowledge Discovery and Data Mining**. 2025. **(CCF-A)**
-
 - **Xiping Li**, Aier Yang, Jianghong Ma, Kangzhe Liu, Shanshan Feng, Haijun Zhang, Yi Zhao,<br>
 "CPGRec+: A Balance-oriented Framework for Personalized Video Game Recommendations",<br>
 **ACM Transactions on Information Systems**. 2025. **(CCF-A)**
+
+- **Xiping Li**, Xiangyu Dong, Xingyi Zhang, Kun Xie, Yuanhao Feng, Bo Wang, Guilin Li, Wuxiong Zeng, Xiujun Shu, Sibo Wang,<br>
+"Chi-Square Wavelet Graph Neural Networks for Heterogeneous Graph Anomaly Detection",<br>
+**31st SIGKDD Conference on Knowledge Discovery and Data Mining**. 2025. **(CCF-A)**
   
 
 - **Xiping Li**, Jianghong Ma, Kangzhe Liu, Shanshan Feng, Haijun Zhang, Yutong Wang,<br>
