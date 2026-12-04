@@ -3,11 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#1d2522">
 <title>Xiping Li · 李熙平</title>
 <meta name="description" content="Xiping Li, PhD student at Nanyang Technological University, working on agentic reasoning.">
 <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add('js');</script>
+<script>
+  (function () {
+    var d = document.documentElement, ok = { charcoal: 1, ink: 1, mist: 1, linen: 1, stone: 1, celadon: 1 };
+    d.classList.add('js');
+    try { var t = localStorage.getItem('xl-theme'); if (ok[t]) d.setAttribute('data-theme', t); } catch (e) {}
+  })();
+</script>
 <style>
   @font-face {
     font-family: "Inter";
@@ -16,21 +22,74 @@
     font-display: swap;
     src: url("fonts/InterVariable.woff2") format("woff2");
   }
+
+  /* ---- Colors. Default: Pine ---- */
   :root {
-    --bg: #ffffff;
-    --band: #f5f5f7;
-    --text: #1d1d1f;
-    --text-2: #6e6e73;
-    --text-3: #86868b;
-    --hair: #e8e8ed;
-    --accent: #0066cc;
+    color-scheme: dark;
+    --bg: #1d2522; --band: #232c28; --card: #2c3631;
+    --text: #eaefec; --text-2: #a3b0a9; --text-3: #7f8c85; --hair: #2b3530; --accent: #8fc9a8;
+    --nav-bg: rgba(29, 37, 34, 0.8); --nav-line: rgba(255, 255, 255, 0.08); --nav-link: rgba(234, 239, 236, 0.8);
+    --chip: rgba(255, 255, 255, 0.09); --chip-hover: rgba(255, 255, 255, 0.15);
+    --link-line: rgba(234, 239, 236, 0.28); --selection: rgba(143, 201, 168, 0.3);
+    --menu-bg: #2f3934; --menu-shadow: 0 14px 40px rgba(0, 0, 0, 0.4);
+
     --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
     --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
     --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
   }
+  :root[data-theme="charcoal"] {
+    --bg: #2a2a2d; --band: #323236; --card: #3b3b3f;
+    --text: #f2f2f4; --text-2: #b4b4ba; --text-3: #96969d; --hair: #3a3a3e; --accent: #6cb2ff;
+    --nav-bg: rgba(42, 42, 45, 0.8); --nav-link: rgba(242, 242, 244, 0.8);
+    --link-line: rgba(242, 242, 244, 0.28); --selection: rgba(108, 178, 255, 0.3);
+    --menu-bg: #3e3e42;
+  }
+  :root[data-theme="ink"] {
+    --bg: #191f28; --band: #1f2631; --card: #28303c;
+    --text: #eceff4; --text-2: #a4abb8; --text-3: #808898; --hair: #2a313c; --accent: #8ab4f8;
+    --nav-bg: rgba(25, 31, 40, 0.8); --nav-link: rgba(236, 239, 244, 0.8);
+    --link-line: rgba(236, 239, 244, 0.28); --selection: rgba(138, 180, 248, 0.3);
+    --menu-bg: #2b3340;
+  }
+  :root[data-theme="mist"], :root[data-theme="linen"], :root[data-theme="stone"], :root[data-theme="celadon"] {
+    color-scheme: light;
+    --menu-shadow: 0 14px 40px rgba(0, 0, 0, 0.14);
+  }
+  :root[data-theme="mist"] {
+    --bg: #eef3f8; --band: #e0e9f2; --card: #f8fbfd;
+    --text: #1a2230; --text-2: #556275; --text-3: #74829a; --hair: #d5dfea; --accent: #2e6399;
+    --nav-bg: rgba(238, 243, 248, 0.8); --nav-line: rgba(20, 50, 90, 0.08); --nav-link: rgba(26, 34, 48, 0.8);
+    --chip: rgba(20, 50, 90, 0.06); --chip-hover: rgba(20, 50, 90, 0.11);
+    --link-line: rgba(26, 34, 48, 0.24); --selection: rgba(46, 99, 153, 0.18);
+    --menu-bg: #fbfdfe;
+  }
+  :root[data-theme="linen"] {
+    --bg: #f8f4ee; --band: #efe8de; --card: #fcfaf7;
+    --text: #2a2620; --text-2: #6c6458; --text-3: #8a8274; --hair: #e5ded3; --accent: #8f6a3e;
+    --nav-bg: rgba(248, 244, 238, 0.8); --nav-line: rgba(60, 45, 20, 0.08); --nav-link: rgba(42, 38, 32, 0.8);
+    --chip: rgba(60, 45, 20, 0.06); --chip-hover: rgba(60, 45, 20, 0.11);
+    --link-line: rgba(42, 38, 32, 0.24); --selection: rgba(143, 106, 62, 0.18);
+    --menu-bg: #fdfcfa;
+  }
+  :root[data-theme="stone"] {
+    --bg: #f0eeea; --band: #e4e1db; --card: #f8f7f5;
+    --text: #24221f; --text-2: #615d56; --text-3: #7f7a72; --hair: #dbd7d0; --accent: #2d63a0;
+    --nav-bg: rgba(240, 238, 234, 0.8); --nav-line: rgba(40, 35, 25, 0.08); --nav-link: rgba(36, 34, 31, 0.8);
+    --chip: rgba(40, 35, 25, 0.06); --chip-hover: rgba(40, 35, 25, 0.11);
+    --link-line: rgba(36, 34, 31, 0.24); --selection: rgba(45, 99, 160, 0.18);
+    --menu-bg: #fbfaf9;
+  }
+  :root[data-theme="celadon"] {
+    --bg: #eef0ea; --band: #e2e6dc; --card: #f8f9f5;
+    --text: #1f241d; --text-2: #5b6356; --text-3: #788072; --hair: #d6dbcf; --accent: #3d6b4b;
+    --nav-bg: rgba(238, 240, 234, 0.8); --nav-line: rgba(30, 45, 20, 0.08); --nav-link: rgba(31, 36, 29, 0.8);
+    --chip: rgba(30, 45, 20, 0.06); --chip-hover: rgba(30, 45, 20, 0.11);
+    --link-line: rgba(31, 36, 29, 0.24); --selection: rgba(61, 107, 75, 0.18);
+    --menu-bg: #fbfcf9;
+  }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: 56px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 56px; background: var(--bg); }
   body {
     background: var(--bg);
     color: var(--text);
@@ -43,10 +102,10 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
-  ::selection { background: rgba(0, 102, 204, 0.16); }
+  ::selection { background: var(--selection); }
 
-  /* Links: quiet in body text, blue only for actions */
-  a { color: inherit; text-decoration: underline; text-decoration-color: rgba(29, 29, 31, 0.22);
+  /* Links: quiet in body text, accent only for actions */
+  a { color: inherit; text-decoration: underline; text-decoration-color: var(--link-line);
       text-decoration-thickness: 1px; text-underline-offset: 0.22em; transition: text-decoration-color .2s var(--ease), color .2s var(--ease); }
   a:hover { text-decoration-color: currentColor; }
   .action { color: var(--accent); text-decoration: none; }
@@ -56,10 +115,10 @@
   /* Navigation */
   nav {
     position: sticky; top: 0; z-index: 10;
-    background: rgba(255, 255, 255, 0.8);
+    background: var(--nav-bg);
     backdrop-filter: saturate(180%) blur(20px);
     -webkit-backdrop-filter: saturate(180%) blur(20px);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    border-bottom: 1px solid var(--nav-line);
   }
   .nav-inner {
     max-width: 980px; margin: 0 auto; padding: 0 22px;
@@ -67,18 +126,38 @@
   }
   .nav-name { font-family: var(--display); font-weight: 600; font-size: 17px; letter-spacing: -0.02em; text-decoration: none; }
   .nav-links { display: flex; gap: 32px; list-style: none; }
-  .nav-links a { color: rgba(29, 29, 31, 0.8); font-size: 12px; letter-spacing: -0.01em; text-decoration: none; }
+  .nav-links a { color: var(--nav-link); font-size: 12px; letter-spacing: -0.01em; text-decoration: none; }
   .nav-links a:hover { color: var(--text); }
   .nav-right { display: flex; align-items: center; gap: 32px; }
-  .nav-classic {
+  .nav-tools { display: flex; align-items: center; gap: 8px; }
+  .chip {
     display: inline-flex; align-items: center; gap: 5px;
-    font-size: 12px; line-height: 1; color: var(--text); text-decoration: none;
-    background: rgba(0, 0, 0, 0.05); padding: 6px 11px 6px 9px; border-radius: 980px;
+    font: inherit; font-size: 12px; line-height: 1; color: var(--text); text-decoration: none;
+    background: var(--chip); border: 0; cursor: pointer;
+    padding: 6px 11px 6px 9px; border-radius: 980px;
     transition: background .2s var(--ease);
   }
-  .nav-classic:hover { background: rgba(0, 0, 0, 0.09); }
-  .nav-classic svg { width: 12px; height: 12px; transition: transform .5s var(--ease); }
+  .chip:hover, .chip[aria-expanded="true"] { background: var(--chip-hover); }
+  .chip svg { width: 12px; height: 12px; transition: transform .5s var(--ease); }
   .nav-classic:hover svg { transform: rotate(-360deg); }
+
+  /* Color menu */
+  .theme { position: relative; }
+  .theme-menu {
+    position: absolute; top: calc(100% + 10px); right: 0; width: 176px; padding: 6px;
+    background: var(--menu-bg); border: 1px solid var(--nav-line); border-radius: 14px;
+    box-shadow: var(--menu-shadow);
+  }
+  .theme-menu[hidden] { display: none; }
+  .theme-menu hr { border: 0; border-top: 1px solid var(--nav-line); margin: 5px 8px; }
+  .theme-menu button {
+    display: flex; align-items: center; gap: 10px; width: 100%;
+    padding: 7px 10px; border: 0; border-radius: 8px; background: none; cursor: pointer;
+    font: inherit; font-size: 13px; color: var(--text); text-align: left;
+  }
+  .theme-menu button:hover { background: var(--chip); }
+  .theme-menu i { width: 14px; height: 14px; border-radius: 50%; background: var(--sw); box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.45); }
+  .theme-menu button[aria-checked="true"]::after { content: ""; margin-left: auto; width: 9px; height: 5px; border: solid var(--accent); border-width: 0 0 1.8px 1.8px; transform: translateY(-2px) rotate(-45deg); }
 
   /* Hero */
   .hero { text-align: center; padding: 136px 22px 40px; }
@@ -92,7 +171,8 @@
 
   /* Sections */
   .wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; }
-  .section { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; padding: 112px 0; }
+  .section { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; padding: 104px 0; }
+  .section.compact { padding: 72px 0; }
   .section + .section { border-top: 1px solid var(--hair); }
   .band { background: var(--band); }
   .band .section { border-top: 0; }
@@ -105,7 +185,7 @@
   .prose p + p { margin-top: 22px; }
   .prose .soft { color: var(--text-2); }
 
-  /* Research statement: Apple-style emphasis by contrast */
+  /* Research statement: emphasis by contrast */
   .statement {
     font-family: var(--display);
     font-size: 32px; line-height: 1.28; font-weight: 600; letter-spacing: -0.024em;
@@ -115,23 +195,22 @@
   .statement-note { margin-top: 28px; font-size: 19px; color: var(--text-2); max-width: 640px; }
 
   /* Publications */
-  .pubs { list-style: none; display: grid; gap: 16px; }
-  .pub { background: #fff; border-radius: 18px; padding: 30px 34px 28px; }
-  .pub-eyebrow { display: flex; justify-content: space-between; align-items: baseline;
-    font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); }
-  .pub-title { margin-top: 10px; font-family: var(--display); font-size: 21px; line-height: 1.3; font-weight: 600; letter-spacing: -0.02em; }
-  .pub-authors { margin-top: 10px; font-size: 15px; line-height: 1.5; color: var(--text-2); }
+  .pubs { list-style: none; display: grid; gap: 12px; }
+  .pub { background: var(--card); border-radius: 16px; padding: 22px 28px 20px; }
+  .pub-title { font-family: var(--display); font-size: 19px; line-height: 1.32; font-weight: 600; letter-spacing: -0.018em; }
+  .pub-authors { margin-top: 6px; font-size: 15px; line-height: 1.5; color: var(--text-2); }
   .pub-authors .me { color: var(--text); font-weight: 600; }
-  .pub-venue { margin-top: 4px; font-size: 15px; color: var(--text-3); }
+  .pub-venue { margin-top: 4px; display: flex; justify-content: space-between; align-items: baseline; gap: 20px; font-size: 14px; line-height: 1.5; color: var(--text-3); }
+  .pub-tag { flex: none; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; }
 
   /* Plain lists */
   .rows { list-style: none; max-width: 680px; }
-  .rows li { display: flex; justify-content: space-between; align-items: baseline; gap: 32px; padding: 18px 0; border-bottom: 1px solid var(--hair); }
+  .rows li { display: flex; justify-content: space-between; align-items: baseline; gap: 32px; padding: 12px 0; border-bottom: 1px solid var(--hair); }
   .rows li:first-child { padding-top: 0; }
-  .rows .what { font-size: 17px; }
-  .rows .what small { display: block; margin-top: 2px; font-size: 14px; color: var(--text-3); }
-  .rows .when { font-size: 15px; color: var(--text-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .rows-caption { font-size: 14px; color: var(--text-3); margin-bottom: 18px; }
+  .rows .what { font-size: 16px; }
+  .rows .what small { display: block; margin-top: 1px; font-size: 13px; color: var(--text-3); }
+  .rows .when { font-size: 14px; color: var(--text-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .rows-caption { font-size: 14px; color: var(--text-3); margin-bottom: 12px; }
 
   footer { border-top: 1px solid var(--hair); }
   .foot { display: flex; justify-content: space-between; gap: 16px; padding: 22px 0 40px; font-size: 12px; color: var(--text-3); }
@@ -153,13 +232,15 @@
     .hero .links { gap: 8px 24px; margin-top: 28px; }
     .wrap { padding: 0 16px; }
     .section { grid-template-columns: 1fr; gap: 24px; padding: 72px 0; }
+    .section.compact { padding: 56px 0; }
     h2 { position: static; font-size: 28px; }
     .prose { font-size: 17px; }
     .statement { font-size: 26px; }
     .statement-note { font-size: 17px; }
-    .pub { padding: 24px 22px; }
-    .pub-title { font-size: 19px; }
-    .rows li { flex-direction: column; gap: 4px; }
+    .pub { padding: 20px 20px 18px; }
+    .pub-title { font-size: 18px; }
+    .pub-venue { flex-direction: column; gap: 6px; }
+    .rows li { flex-direction: column; gap: 2px; }
   }
 </style>
 </head>
@@ -176,9 +257,26 @@
         <li><a href="#honors">Honors</a></li>
         <li><a href="#service">Service</a></li>
       </ul>
-      <a class="nav-classic" href="/classic/" title="Travel back to the classic version">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg>Classic
-      </a>
+      <div class="nav-tools">
+        <div class="theme">
+          <button class="chip theme-btn" type="button" aria-haspopup="true" aria-expanded="false" title="Change color">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 3.2a8.8 8.8 0 0 1 0 17.6z" fill="currentColor"/></svg>Color
+          </button>
+          <div class="theme-menu" role="menu" hidden>
+            <button type="button" role="menuitemradio" data-t="pine"><i style="--sw:#4e5851"></i>Pine</button>
+            <button type="button" role="menuitemradio" data-t="charcoal"><i style="--sw:#535356"></i>Charcoal</button>
+            <button type="button" role="menuitemradio" data-t="ink"><i style="--sw:#232a35"></i>Ink</button>
+            <hr>
+            <button type="button" role="menuitemradio" data-t="mist"><i style="--sw:#a7c1d9"></i>Mist</button>
+            <button type="button" role="menuitemradio" data-t="linen"><i style="--sw:#ede3d6"></i>Linen</button>
+            <button type="button" role="menuitemradio" data-t="stone"><i style="--sw:#bcb6ab"></i>Stone</button>
+            <button type="button" role="menuitemradio" data-t="celadon"><i style="--sw:#b5bfa8"></i>Celadon</button>
+          </div>
+        </div>
+        <a class="chip nav-classic" href="/classic/" title="Travel back to the classic version">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg>Classic
+        </a>
+      </div>
     </div>
   </div>
 </nav>
@@ -218,44 +316,38 @@
 
   <div class="band">
     <div class="wrap">
-      <section class="section" id="publications">
+      <section class="section compact" id="publications">
         <h2>Publications</h2>
         <ul class="pubs">
           <li class="pub reveal">
-            <div class="pub-eyebrow"><span>AAAI 2027</span><span>CCF-A</span></div>
             <div class="pub-title">SAVE-CoT: Stepwise Actionable Verification for Evidence-grounded Chain-of-Thought</div>
             <div class="pub-authors"><span class="me">Xiping Li</span>, Jianghong Ma</div>
-            <div class="pub-venue">The Forty-First AAAI Conference on Artificial Intelligence</div>
+            <div class="pub-venue"><span>The Forty-First AAAI Conference on Artificial Intelligence (AAAI’27, main track)</span><span class="pub-tag">CCF-A</span></div>
           </li>
           <li class="pub reveal">
-            <div class="pub-eyebrow"><span>ACM MM 2026</span><span>CCF-A</span></div>
             <div class="pub-title">ADROIT: Adaptive Decision for Reasoning-Optimized Interleaved Thought in Multimodal Reasoning</div>
             <div class="pub-authors"><span class="me">Xiping Li</span>, Jianghong Ma</div>
-            <div class="pub-venue">ACM Multimedia</div>
+            <div class="pub-venue"><span>ACM Multimedia (MM’26, main track)</span><span class="pub-tag">CCF-A</span></div>
           </li>
           <li class="pub reveal">
-            <div class="pub-eyebrow"><span>ACL 2026</span><span>CCF-A</span></div>
             <div class="pub-title">AIM-CoT: Active Information-driven Multimodal Chain-of-Thought for Vision-Language Reasoning</div>
             <div class="pub-authors"><span class="me">Xiping Li</span>, Jianghong Ma</div>
-            <div class="pub-venue">ACL 2026 (Main Conference)</div>
+            <div class="pub-venue"><span>Annual Meeting of the Association for Computational Linguistics (ACL’26, main conference)</span><span class="pub-tag">CCF-A</span></div>
           </li>
           <li class="pub reveal">
-            <div class="pub-eyebrow"><span>TOIS 2026</span><span>CCF-A</span></div>
             <div class="pub-title">CPGRec+: A Balance-oriented Framework for Personalized Video Game Recommendations</div>
             <div class="pub-authors"><span class="me">Xiping Li</span>, Aier Yang, Jianghong Ma, Kangzhe Liu, Shanshan Feng, Haijun Zhang, Yi Zhao</div>
-            <div class="pub-venue">ACM Transactions on Information Systems</div>
+            <div class="pub-venue"><span>ACM Transactions on Information Systems (TOIS)</span><span class="pub-tag">CCF-A</span></div>
           </li>
           <li class="pub reveal">
-            <div class="pub-eyebrow"><span>KDD 2025</span><span>CCF-A</span></div>
             <div class="pub-title">Chi-Square Wavelet Graph Neural Networks for Heterogeneous Graph Anomaly Detection</div>
             <div class="pub-authors"><span class="me">Xiping Li</span>, Xiangyu Dong, Xingyi Zhang, Kun Xie, Yuanhao Feng, Bo Wang, Guilin Li, Wuxiong Zeng, Xiujun Shu, Sibo Wang</div>
-            <div class="pub-venue">31st SIGKDD Conference on Knowledge Discovery and Data Mining</div>
+            <div class="pub-venue"><span>31st SIGKDD Conference on Knowledge Discovery and Data Mining (KDD’25, research track)</span><span class="pub-tag">CCF-A</span></div>
           </li>
           <li class="pub reveal">
-            <div class="pub-eyebrow"><span>WWW 2024</span><span>CCF-A</span></div>
             <div class="pub-title">Category-based and Popularity-guided Video Game Recommendation: A Balance-oriented Framework</div>
             <div class="pub-authors"><span class="me">Xiping Li</span>, Jianghong Ma, Kangzhe Liu, Shanshan Feng, Haijun Zhang, Yutong Wang</div>
-            <div class="pub-venue">Proceedings of the ACM Web Conference</div>
+            <div class="pub-venue"><span>Proceedings of the ACM Web Conference (WWW’24, main track)</span><span class="pub-tag">CCF-A</span></div>
           </li>
         </ul>
       </section>
@@ -263,7 +355,7 @@
   </div>
 
   <div class="wrap">
-    <section class="section" id="honors">
+    <section class="section compact" id="honors">
       <h2>Honors</h2>
       <ul class="rows reveal">
         <li><span class="what">National Scholarship<small>1/173 · Ministry of Education, PRC</small></span><span class="when">2023</span></li>
@@ -275,7 +367,7 @@
       </ul>
     </section>
 
-    <section class="section" id="service">
+    <section class="section compact" id="service">
       <h2>Service</h2>
       <div class="reveal">
         <p class="rows-caption">Program Committee Member</p>
@@ -303,6 +395,28 @@
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
     }, { rootMargin: '0px 0px -8% 0px' });
     els.forEach(function (e) { io.observe(e); });
+  })();
+
+  (function () {
+    var root = document.documentElement, meta = document.querySelector('meta[name="theme-color"]');
+    var btn = document.querySelector('.theme-btn'), menu = document.querySelector('.theme-menu');
+    var items = menu.querySelectorAll('[data-t]');
+    function apply(t) {
+      if (t === 'pine') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', t);
+      items.forEach(function (b) { b.setAttribute('aria-checked', b.dataset.t === t ? 'true' : 'false'); });
+      meta.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+    }
+    function open(v) { menu.hidden = !v; btn.setAttribute('aria-expanded', v ? 'true' : 'false'); }
+    btn.addEventListener('click', function (e) { e.stopPropagation(); open(menu.hidden); });
+    items.forEach(function (b) {
+      b.addEventListener('click', function () {
+        apply(b.dataset.t);
+        try { localStorage.setItem('xl-theme', b.dataset.t); } catch (e) {}
+      });
+    });
+    document.addEventListener('click', function (e) { if (!menu.hidden && !menu.contains(e.target)) open(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') open(false); });
+    apply(root.getAttribute('data-theme') || 'pine');
   })();
 </script>
 </body>
