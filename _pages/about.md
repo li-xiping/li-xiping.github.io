@@ -1,5 +1,5 @@
 ---
-permalink: /
+permalink: /classic/
 title: "Xiping LI 李熙平"
 author_profile: true
 redirect_from: 
