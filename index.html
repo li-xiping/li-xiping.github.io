@@ -32,6 +32,7 @@
     --chip: rgba(255, 255, 255, 0.09); --chip-hover: rgba(255, 255, 255, 0.15);
     --link-line: rgba(234, 239, 236, 0.28); --selection: rgba(143, 201, 168, 0.3);
     --menu-bg: #2f3934; --menu-shadow: 0 14px 40px rgba(0, 0, 0, 0.4);
+    --logo-mono: none; --show-light: none; --show-dark: block;
 
     --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
     --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -54,6 +55,7 @@
   :root[data-theme="mist"], :root[data-theme="linen"], :root[data-theme="stone"], :root[data-theme="celadon"] {
     color-scheme: light;
     --menu-shadow: 0 14px 40px rgba(0, 0, 0, 0.14);
+    --logo-mono: brightness(0); --show-light: block; --show-dark: none;
   }
   :root[data-theme="mist"] {
     --bg: #eef3f8; --band: #e0e9f2; --card: #f8fbfd;
@@ -172,7 +174,7 @@
   /* Sections */
   .wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; }
   .section { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; padding: 104px 0; }
-  .section.compact { padding: 72px 0; }
+  .section.compact { padding: 56px 0; }
   .section + .section { border-top: 1px solid var(--hair); }
   .band { background: var(--band); }
   .band .section { border-top: 0; }
@@ -196,21 +198,29 @@
 
   /* Publications */
   .pubs { list-style: none; display: grid; gap: 12px; }
-  .pub { background: var(--card); border-radius: 16px; padding: 22px 28px 20px; }
+  .pub { background: var(--card); border-radius: 16px; padding: 18px 26px 18px 18px;
+         display: grid; grid-template-columns: 208px minmax(0, 1fr); gap: 26px; align-items: center; }
+  .pub-fig { aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; }
+  .pub-fig img { display: block; width: 100%; height: 100%; object-fit: contain; padding: 14px 16px; }
+  .pub-fig img.mono { filter: var(--logo-mono); }
+  .pub-fig img.on-light { display: var(--show-light); }
+  .pub-fig img.on-dark { display: var(--show-dark); }
+  .pub-fig span { font-family: var(--display); font-size: 15px; font-weight: 600; letter-spacing: -0.01em; color: rgba(0, 0, 0, 0.3); }
   .pub-title { font-family: var(--display); font-size: 19px; line-height: 1.32; font-weight: 600; letter-spacing: -0.018em; }
   .pub-authors { margin-top: 6px; font-size: 15px; line-height: 1.5; color: var(--text-2); }
   .pub-authors .me { color: var(--text); font-weight: 600; }
   .pub-venue { margin-top: 4px; display: flex; justify-content: space-between; align-items: baseline; gap: 20px; font-size: 14px; line-height: 1.5; color: var(--text-3); }
+  .pub-venue b { font-weight: 600; color: var(--text-2); }
   .pub-tag { flex: none; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; }
 
   /* Plain lists */
   .rows { list-style: none; max-width: 680px; }
-  .rows li { display: flex; justify-content: space-between; align-items: baseline; gap: 32px; padding: 12px 0; border-bottom: 1px solid var(--hair); }
+  .rows li { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 5px 0; }
   .rows li:first-child { padding-top: 0; }
   .rows .what { font-size: 16px; }
-  .rows .what small { display: block; margin-top: 1px; font-size: 13px; color: var(--text-3); }
+  .rows .what small { margin-left: 10px; font-size: 14px; color: var(--text-3); }
   .rows .when { font-size: 14px; color: var(--text-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .rows-caption { font-size: 14px; color: var(--text-3); margin-bottom: 12px; }
+  .rows-caption { font-size: 14px; color: var(--text-3); margin-bottom: 8px; }
 
   footer { border-top: 1px solid var(--hair); }
   .foot { display: flex; justify-content: space-between; gap: 16px; padding: 22px 0 40px; font-size: 12px; color: var(--text-3); }
@@ -232,15 +242,18 @@
     .hero .links { gap: 8px 24px; margin-top: 28px; }
     .wrap { padding: 0 16px; }
     .section { grid-template-columns: 1fr; gap: 24px; padding: 72px 0; }
-    .section.compact { padding: 56px 0; }
+    .section.compact { padding: 48px 0; }
     h2 { position: static; font-size: 28px; }
     .prose { font-size: 17px; }
     .statement { font-size: 26px; }
     .statement-note { font-size: 17px; }
-    .pub { padding: 20px 20px 18px; }
+    .pub { grid-template-columns: 1fr; gap: 16px; padding: 14px 14px 18px; }
+    .pub-fig { aspect-ratio: 16 / 9; }
+    .pub-body { padding: 0 6px; }
     .pub-title { font-size: 18px; }
     .pub-venue { flex-direction: column; gap: 6px; }
-    .rows li { flex-direction: column; gap: 2px; }
+    .rows li { gap: 16px; padding: 6px 0; }
+    .rows .what small { display: block; margin: 1px 0 0; }
   }
 </style>
 </head>
@@ -264,8 +277,8 @@
           </button>
           <div class="theme-menu" role="menu" hidden>
             <button type="button" role="menuitemradio" data-t="pine"><i style="--sw:#4e5851"></i>Pine</button>
-            <button type="button" role="menuitemradio" data-t="charcoal"><i style="--sw:#535356"></i>Charcoal</button>
             <button type="button" role="menuitemradio" data-t="ink"><i style="--sw:#232a35"></i>Ink</button>
+            <button type="button" role="menuitemradio" data-t="charcoal"><i style="--sw:#535356"></i>Charcoal</button>
             <hr>
             <button type="button" role="menuitemradio" data-t="mist"><i style="--sw:#a7c1d9"></i>Mist</button>
             <button type="button" role="menuitemradio" data-t="linen"><i style="--sw:#ede3d6"></i>Linen</button>
@@ -320,34 +333,52 @@
         <h2>Publications</h2>
         <ul class="pubs">
           <li class="pub reveal">
-            <div class="pub-title">SAVE-CoT: Stepwise Actionable Verification for Evidence-grounded Chain-of-Thought</div>
-            <div class="pub-authors"><span class="me">Xiping Li</span>, Jianghong Ma</div>
-            <div class="pub-venue"><span>The Forty-First AAAI Conference on Artificial Intelligence (AAAI’27, main track)</span><span class="pub-tag">CCF-A</span></div>
+            <div class="pub-fig"><img class="mono" src="images/venues/aaai.png" alt="AAAI" loading="lazy"></div>
+            <div class="pub-body">
+              <div class="pub-title">SAVE-CoT: Stepwise Actionable Verification for Evidence-grounded Chain-of-Thought</div>
+              <div class="pub-authors"><span class="me">Xiping Li</span>, Jianghong Ma</div>
+              <div class="pub-venue"><span>The Forty-First AAAI Conference on Artificial Intelligence (<b>AAAI’27</b>, main track)</span><span class="pub-tag">CCF-A</span></div>
+            </div>
           </li>
           <li class="pub reveal">
-            <div class="pub-title">ADROIT: Adaptive Decision for Reasoning-Optimized Interleaved Thought in Multimodal Reasoning</div>
-            <div class="pub-authors"><span class="me">Xiping Li</span>, Jianghong Ma</div>
-            <div class="pub-venue"><span>ACM Multimedia (MM’26, main track)</span><span class="pub-tag">CCF-A</span></div>
+            <div class="pub-fig"><img class="on-light" src="images/venues/mm.png" alt="ACM Multimedia 2026" loading="lazy"><img class="on-dark" src="images/venues/mm-dark.png" alt="" loading="lazy"></div>
+            <div class="pub-body">
+              <div class="pub-title">ADROIT: Adaptive Decision for Reasoning-Optimized Interleaved Thought in Multimodal Reasoning</div>
+              <div class="pub-authors"><span class="me">Xiping Li</span>, Jianghong Ma</div>
+              <div class="pub-venue"><span>ACM Multimedia (<b>MM’26</b>, main track)</span><span class="pub-tag">CCF-A</span></div>
+            </div>
           </li>
           <li class="pub reveal">
-            <div class="pub-title">AIM-CoT: Active Information-driven Multimodal Chain-of-Thought for Vision-Language Reasoning</div>
-            <div class="pub-authors"><span class="me">Xiping Li</span>, Jianghong Ma</div>
-            <div class="pub-venue"><span>Annual Meeting of the Association for Computational Linguistics (ACL’26, main conference)</span><span class="pub-tag">CCF-A</span></div>
+            <div class="pub-fig"><img src="images/venues/acl.png" alt="ACL 2026" loading="lazy"></div>
+            <div class="pub-body">
+              <div class="pub-title">AIM-CoT: Active Information-driven Multimodal Chain-of-Thought for Vision-Language Reasoning</div>
+              <div class="pub-authors"><span class="me">Xiping Li</span>, Jianghong Ma</div>
+              <div class="pub-venue"><span>Annual Meeting of the Association for Computational Linguistics (<b>ACL’26</b>, main conference)</span><span class="pub-tag">CCF-A</span></div>
+            </div>
           </li>
           <li class="pub reveal">
-            <div class="pub-title">CPGRec+: A Balance-oriented Framework for Personalized Video Game Recommendations</div>
-            <div class="pub-authors"><span class="me">Xiping Li</span>, Aier Yang, Jianghong Ma, Kangzhe Liu, Shanshan Feng, Haijun Zhang, Yi Zhao</div>
-            <div class="pub-venue"><span>ACM Transactions on Information Systems (TOIS)</span><span class="pub-tag">CCF-A</span></div>
+            <div class="pub-fig"><img src="images/venues/acm.png" alt="ACM" loading="lazy"></div>
+            <div class="pub-body">
+              <div class="pub-title">CPGRec+: A Balance-oriented Framework for Personalized Video Game Recommendations</div>
+              <div class="pub-authors"><span class="me">Xiping Li</span>, Aier Yang, Jianghong Ma, Kangzhe Liu, Shanshan Feng, Haijun Zhang, Yi Zhao</div>
+              <div class="pub-venue"><span>ACM Transactions on Information Systems (<b>TOIS</b>)</span><span class="pub-tag">CCF-A</span></div>
+            </div>
           </li>
           <li class="pub reveal">
-            <div class="pub-title">Chi-Square Wavelet Graph Neural Networks for Heterogeneous Graph Anomaly Detection</div>
-            <div class="pub-authors"><span class="me">Xiping Li</span>, Xiangyu Dong, Xingyi Zhang, Kun Xie, Yuanhao Feng, Bo Wang, Guilin Li, Wuxiong Zeng, Xiujun Shu, Sibo Wang</div>
-            <div class="pub-venue"><span>31st SIGKDD Conference on Knowledge Discovery and Data Mining (KDD’25, research track)</span><span class="pub-tag">CCF-A</span></div>
+            <div class="pub-fig"><img class="on-light" src="images/venues/kdd.png" alt="KDD 2025" loading="lazy"><img class="on-dark" src="images/venues/kdd-dark.png" alt="" loading="lazy"></div>
+            <div class="pub-body">
+              <div class="pub-title">Chi-Square Wavelet Graph Neural Networks for Heterogeneous Graph Anomaly Detection</div>
+              <div class="pub-authors"><span class="me">Xiping Li</span>, Xiangyu Dong, Xingyi Zhang, Kun Xie, Yuanhao Feng, Bo Wang, Guilin Li, Wuxiong Zeng, Xiujun Shu, Sibo Wang</div>
+              <div class="pub-venue"><span>31st SIGKDD Conference on Knowledge Discovery and Data Mining (<b>KDD’25</b>, research track)</span><span class="pub-tag">CCF-A</span></div>
+            </div>
           </li>
           <li class="pub reveal">
-            <div class="pub-title">Category-based and Popularity-guided Video Game Recommendation: A Balance-oriented Framework</div>
-            <div class="pub-authors"><span class="me">Xiping Li</span>, Jianghong Ma, Kangzhe Liu, Shanshan Feng, Haijun Zhang, Yutong Wang</div>
-            <div class="pub-venue"><span>Proceedings of the ACM Web Conference (WWW’24, main track)</span><span class="pub-tag">CCF-A</span></div>
+            <div class="pub-fig"><img class="on-light" src="images/venues/www.png" alt="The Web Conference 2024" loading="lazy"><img class="on-dark" src="images/venues/www-dark.png" alt="" loading="lazy"></div>
+            <div class="pub-body">
+              <div class="pub-title">Category-based and Popularity-guided Video Game Recommendation: A Balance-oriented Framework</div>
+              <div class="pub-authors"><span class="me">Xiping Li</span>, Jianghong Ma, Kangzhe Liu, Shanshan Feng, Haijun Zhang, Yutong Wang</div>
+              <div class="pub-venue"><span>Proceedings of the ACM Web Conference (<b>WWW’24</b>, main track)</span><span class="pub-tag">CCF-A</span></div>
+            </div>
           </li>
         </ul>
       </section>
