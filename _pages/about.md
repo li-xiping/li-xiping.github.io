@@ -36,9 +36,7 @@ Please contact me via my email at **lihsiping@gmail.com** if you are interested.
 Research areas 🔬
 ------
 
-At present, my research centers on the intersection between Large Models and Recommender Systems. My broader research interests also include
-- Multimodal Chain-of-Thoughts for Visual Question Answering
-- Graph Learning (e.g., GNN-based Recommendations and Graph Anomaly Detection)
+My research centers on **agentic reasoning** (e.g., **search agents**, **multimodal chain-of-thought**), where large models actively seek and integrate information to solve complex problems. My broader interests include recommender systems and graph learning.
 
 
 
