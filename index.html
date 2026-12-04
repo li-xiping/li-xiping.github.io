@@ -9,7 +9,7 @@
 <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
 <script>
   (function () {
-    var d = document.documentElement, ok = { charcoal: 1, ink: 1, mist: 1, linen: 1, stone: 1, celadon: 1 };
+    var d = document.documentElement, ok = { charcoal: 1, ink: 1, plum: 1, mist: 1, linen: 1, stone: 1, celadon: 1, lilac: 1 };
     d.classList.add('js');
     try { var t = localStorage.getItem('xl-theme'); if (ok[t]) d.setAttribute('data-theme', t); } catch (e) {}
   })();
@@ -52,7 +52,22 @@
     --link-line: rgba(236, 239, 244, 0.28); --selection: rgba(138, 180, 248, 0.3);
     --menu-bg: #2b3340;
   }
-  :root[data-theme="mist"], :root[data-theme="linen"], :root[data-theme="stone"], :root[data-theme="celadon"] {
+  :root[data-theme="plum"] {
+    --bg: #211d26; --band: #27222d; --card: #302a37;
+    --text: #f0edf2; --text-2: #b0a8b8; --text-3: #8b8394; --hair: #2f2936; --accent: #c7a5e9;
+    --nav-bg: rgba(33, 29, 38, 0.8); --nav-link: rgba(240, 237, 242, 0.8);
+    --link-line: rgba(240, 237, 242, 0.28); --selection: rgba(199, 165, 233, 0.3);
+    --menu-bg: #342e3b;
+  }
+  :root[data-theme="lilac"] {
+    --bg: #f5f0f9; --band: #ebe3f2; --card: #fdfcfe;
+    --text: #251d2a; --text-2: #6d6076; --text-3: #8a7e93; --hair: #e2d9ea; --accent: #744294;
+    --nav-bg: rgba(245, 240, 249, 0.8); --nav-line: rgba(60, 30, 80, 0.08); --nav-link: rgba(37, 29, 42, 0.8);
+    --chip: rgba(60, 30, 80, 0.06); --chip-hover: rgba(60, 30, 80, 0.11);
+    --link-line: rgba(37, 29, 42, 0.24); --selection: rgba(116, 66, 148, 0.18);
+    --menu-bg: #fefdff;
+  }
+  :root[data-theme="mist"], :root[data-theme="linen"], :root[data-theme="stone"], :root[data-theme="celadon"], :root[data-theme="lilac"] {
     color-scheme: light;
     --menu-shadow: 0 14px 40px rgba(0, 0, 0, 0.14);
     --logo-mono: brightness(0); --show-light: block; --show-dark: none;
@@ -279,11 +294,13 @@
             <button type="button" role="menuitemradio" data-t="pine"><i style="--sw:#4e5851"></i>Pine</button>
             <button type="button" role="menuitemradio" data-t="ink"><i style="--sw:#232a35"></i>Ink</button>
             <button type="button" role="menuitemradio" data-t="charcoal"><i style="--sw:#535356"></i>Charcoal</button>
+            <button type="button" role="menuitemradio" data-t="plum"><i style="--sw:#594f63"></i>Plum</button>
             <hr>
             <button type="button" role="menuitemradio" data-t="mist"><i style="--sw:#a7c1d9"></i>Mist</button>
             <button type="button" role="menuitemradio" data-t="linen"><i style="--sw:#ede3d6"></i>Linen</button>
             <button type="button" role="menuitemradio" data-t="stone"><i style="--sw:#bcb6ab"></i>Stone</button>
             <button type="button" role="menuitemradio" data-t="celadon"><i style="--sw:#b5bfa8"></i>Celadon</button>
+            <button type="button" role="menuitemradio" data-t="lilac"><i style="--sw:#dfceea"></i>Lilac</button>
           </div>
         </div>
         <a class="chip nav-classic" href="/classic/" title="Travel back to the classic version">
