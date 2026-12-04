@@ -64,7 +64,7 @@ My works 📝
 
 - **Xiping Li**, Aier Yang, Jianghong Ma, Kangzhe Liu, Shanshan Feng, Haijun Zhang, Yi Zhao,<br>
 "CPGRec+: A Balance-oriented Framework for Personalized Video Game Recommendations",<br>
-**ACM Transactions on Information Systems**. 2025. **(CCF-A)**
+**ACM Transactions on Information Systems**. 2026. **(CCF-A)**
 
 - **Xiping Li**, Xiangyu Dong, Xingyi Zhang, Kun Xie, Yuanhao Feng, Bo Wang, Guilin Li, Wuxiong Zeng, Xiujun Shu, Sibo Wang,<br>
 "Chi-Square Wavelet Graph Neural Networks for Heterogeneous Graph Anomaly Detection",<br>
@@ -110,7 +110,7 @@ Part of awards 🏆
 Services 🦹‍♂️
 ------
 I am/was a program committee member for the following conferences:
-- ACM Web Conference (WWW): 2026, 2025
+- ACM Web Conference (WWW): 2027, 2026, 2025
 - NeurIPS: 2026
   
 
