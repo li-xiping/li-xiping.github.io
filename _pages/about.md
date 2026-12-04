@@ -29,7 +29,7 @@ During my undergraduate studies, it was my great honor to receive the guidance f
 
 
 
-Please contact me via my email at **lihsiping@gmail.com** if you are interested. 
+Please contact me via my email at **xiping.li@ntu.edu.sg** or **lihsiping@gmail.com** if you are interested. 
 
 
 
