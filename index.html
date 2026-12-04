@@ -69,6 +69,16 @@
   .nav-links { display: flex; gap: 32px; list-style: none; }
   .nav-links a { color: rgba(29, 29, 31, 0.8); font-size: 12px; letter-spacing: -0.01em; text-decoration: none; }
   .nav-links a:hover { color: var(--text); }
+  .nav-right { display: flex; align-items: center; gap: 32px; }
+  .nav-classic {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 12px; line-height: 1; color: var(--text); text-decoration: none;
+    background: rgba(0, 0, 0, 0.05); padding: 6px 11px 6px 9px; border-radius: 980px;
+    transition: background .2s var(--ease);
+  }
+  .nav-classic:hover { background: rgba(0, 0, 0, 0.09); }
+  .nav-classic svg { width: 12px; height: 12px; transition: transform .5s var(--ease); }
+  .nav-classic:hover svg { transform: rotate(-360deg); }
 
   /* Hero */
   .hero { text-align: center; padding: 136px 22px 40px; }
@@ -158,13 +168,18 @@
 <nav>
   <div class="nav-inner">
     <a class="nav-name" href="#">Xiping Li</a>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#research">Research</a></li>
-      <li><a href="#publications">Publications</a></li>
-      <li><a href="#honors">Honors</a></li>
-      <li><a href="#service">Service</a></li>
-    </ul>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#honors">Honors</a></li>
+        <li><a href="#service">Service</a></li>
+      </ul>
+      <a class="nav-classic" href="/classic/" title="Travel back to the classic version">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg>Classic
+      </a>
+    </div>
   </div>
 </nav>
 
