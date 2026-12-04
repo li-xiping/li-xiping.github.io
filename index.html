@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1d2522">
+<meta name="theme-color" content="#0a0a0b">
 <title>Xiping Li · 李熙平</title>
 <meta name="description" content="Xiping Li, PhD student at Nanyang Technological University, working on agentic reasoning.">
 <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -11,7 +11,9 @@
   (function () {
     var d = document.documentElement, ok = { noir: 1, charcoal: 1, ink: 1, plum: 1, mist: 1, linen: 1, stone: 1, celadon: 1, lilac: 1 };
     d.classList.add('js');
-    try { var t = localStorage.getItem('xl-theme'); if (ok[t]) d.setAttribute('data-theme', t); } catch (e) {}
+    var t = null;
+    try { t = localStorage.getItem('xl-theme'); } catch (e) {}
+    if (t !== 'pine') d.setAttribute('data-theme', ok[t] ? t : 'noir');  /* Noir is the default */
   })();
 </script>
 <style>
